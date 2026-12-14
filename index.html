@@ -13,9 +13,7 @@
     // Google 登入完成後先回到這裡，只保留 code、state、error，
     // 去掉 Google 加上的 authuser、hd 等參數，再用乾淨的網址打開 K中系統（避免 Apps Script 多帳號錯誤）。
     (function () {
-      // 指定 /u/0/（瀏覽器的第一個帳號）：Google 選完帳號後會記住「第幾個帳號」，
-      // 若讓 script.google.com 自己決定，會改成 /u/2/ 之類而觸發 Apps Script 多帳號錯誤。
-      var APP = 'https://script.google.com/macros/u/0/s/AKfycbwWeOjFkV1sqEIM8OrMcfwYPLLbupL3oWiklv0uX9VD9XsOlYPDTB4HsyUNvEEy6jwi/exec';
+      var APP = 'https://script.google.com/macros/s/AKfycbwWeOjFkV1sqEIM8OrMcfwYPLLbupL3oWiklv0uX9VD9XsOlYPDTB4HsyUNvEEy6jwi/exec';
       var p = new URLSearchParams(location.search), keep = new URLSearchParams();
       ['code', 'state', 'error'].forEach(function (k) { var v = p.get(k); if (v) keep.set(k, v); });
       var state = keep.get('state') || '';
