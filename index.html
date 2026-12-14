@@ -14,7 +14,9 @@
     // 放在網址的 # 後面打開 K中系統。# 後面的內容不會送到 Google 伺服器，
     // 多帳號的電腦就不會被改成 /u/2/（否則會出現「目前無法開啟這個檔案」）。
     (function () {
-      var APP = 'https://script.google.com/macros/s/AKfycbwWeOjFkV1sqEIM8OrMcfwYPLLbupL3oWiklv0uX9VD9XsOlYPDTB4HsyUNvEEy6jwi/exec';
+      // 直接用學校網域路徑 /a/macros/clhs.tyc.edu.tw/：從別的網站跳到 /macros/s/ 時，
+      // Google 會依「剛選的帳號」改成 /u/2/ 而打不開；網域路徑則和手動開正式網址時一樣。
+      var APP = 'https://script.google.com/a/macros/clhs.tyc.edu.tw/s/AKfycbwWeOjFkV1sqEIM8OrMcfwYPLLbupL3oWiklv0uX9VD9XsOlYPDTB4HsyUNvEEy6jwi/exec';
       var p = new URLSearchParams(location.search), h = new URLSearchParams();
       var state = p.get('state') || '';
       if (state.indexOf('k164') !== 0) {
