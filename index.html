@@ -9,19 +9,24 @@
 <body style="font-family:sans-serif;text-align:center;padding:40px 16px;font-size:18px">
   <p id="msg">正在登入 K中預約系統，請稍候…</p>
   <script>
-    // K中預約系統 Google 選帳號登入的中轉頁：
+    // K中預約系統 Google 選帳號登入的中轉頁（K166：改用 # 傳登入代碼）
     // Google 登入完成後先回到這裡，只保留 code、state、error，
-    // 去掉 Google 加上的 authuser、hd 等參數，再用乾淨的網址打開 K中系統（避免 Apps Script 多帳號錯誤）。
+    // 放在網址的 # 後面打開 K中系統。# 後面的內容不會送到 Google 伺服器，
+    // 多帳號的電腦就不會被改成 /u/2/（否則會出現「目前無法開啟這個檔案」）。
     (function () {
       var APP = 'https://script.google.com/macros/s/AKfycbwWeOjFkV1sqEIM8OrMcfwYPLLbupL3oWiklv0uX9VD9XsOlYPDTB4HsyUNvEEy6jwi/exec';
-      var p = new URLSearchParams(location.search), keep = new URLSearchParams();
-      ['code', 'state', 'error'].forEach(function (k) { var v = p.get(k); if (v) keep.set(k, v); });
-      var state = keep.get('state') || '';
+      var p = new URLSearchParams(location.search), h = new URLSearchParams();
+      var state = p.get('state') || '';
       if (state.indexOf('k164') !== 0) {
         document.getElementById('msg').textContent = '登入連結無效，請回 K中預約系統重新登入。';
         return;
       }
-      location.replace(APP + '?' + keep.toString());
+      if (p.get('code')) h.set('k164code', p.get('code'));
+      if (p.get('error')) h.set('k164err', p.get('error'));
+      h.set('state', state);
+      // 現場簽到 QR 的代碼仍用 ? 帶（只有手機掃碼會用到，手機不受多帳號影響）
+      var scan = state.indexOf('k164.') === 0 ? state.slice(5) : '';
+      location.replace(APP + (scan ? '?scan=' + encodeURIComponent(scan) : '') + '#' + h.toString());
     })();
   </script>
 </body>
